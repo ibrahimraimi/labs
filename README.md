@@ -2,7 +2,7 @@
 
 A personal lab for web design, motion, and interaction experiments.
 
-![banner](/public/banner.png)
+![banner](/public/opengraph-image.png)
 
 This is not a portfolio. It’s a living archive of ideas, prototypes, and studies exploring how design and animation behave on the web.
 
