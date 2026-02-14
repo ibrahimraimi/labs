@@ -1,7 +1,7 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "Labs",
+  name: "Ibrahim Raimi",
   description:
     "A personal lab for exploring interaction, animation, typography, and visual systems on the web.",
   url: "https://labs.ibrahimraimi.com",

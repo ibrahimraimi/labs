@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
 @theme {
   --color-background: oklch(97.3% 0 0);
@@ -71,18 +70,19 @@
   }
 }
 
-@plugin "tailwindcss-animate";
-
 * {
   border-color: var(--color-border);
 }
 
 body {
-  background-color: var(--color-background);
+  background-color: #FFFFFF;
   color: var(--color-foreground);
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+.animate-spin-slow {
+  animation: spin 10s linear infinite;
 }
