@@ -1,3 +1,8 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Media } from "./media";
+
 const featuredProjects = [
   {
     id: 1,
@@ -17,39 +22,69 @@ const featuredProjects = [
   {
     id: 4,
     image:
-      "https://res.cloudinary.com/dajnn3jbw/image/upload/v1771019792/linea-pantheon_osxlo7.png",
+      "https://res.cloudinary.com/dajnn3jbw/image/upload/v1777902258/labs/Experiment_Video_Showcase_erpvln.gif",
   },
 ];
+
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, scale: 0.95, y: 20 },
+  show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 export function Hero() {
   return (
     <section className="mx-auto max-w-250 px-6 pb-16 pt-12 md:pt-16">
       <div className="max-w-4xl">
-        <h1 className="text-2xl leading-tight tracking-tight text-foreground md:text-[2rem]">
+        <motion.h1 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="text-2xl leading-tight tracking-tight text-foreground md:text-[2rem]"
+        >
           A personal lab for exploring interaction, animation, typography, and
           visual systems on the web.
-        </h1>
-        <p className="mt-3 text-sm text-muted-foreground">
+        </motion.h1>
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+          className="mt-3 text-sm text-muted-foreground"
+        >
           I bring sophisticated ideas to life with research, design, and
           engineering.
-        </p>
+        </motion.p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <motion.div 
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2"
+      >
         {featuredProjects.map((p) => (
-          <div key={p.id} className="group cursor-pointer">
-            <div className="overflow-hidden">
-              {/** biome-ignore lint/performance/noImgElement: false positive */}
-              <img
-                src={p.image}
-                alt={`Featured project ${p.id}`}
-                className="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            </div>
-            {/* <p className="mt-3 text-xs text-muted-foreground">{p.title}</p> */}
-          </div>
+          <motion.div key={p.id} variants={item} className="group cursor-pointer">
+            <Media 
+              src={p.image} 
+              alt={`Featured project ${p.id}`} 
+              autoPlayOnHover={false}
+              className="aspect-4/3"
+            />
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }
+
+

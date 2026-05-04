@@ -1,3 +1,4 @@
+import { BackToTop } from "@/components/back-to-top";
 import { Hero } from "@/components/hero";
 import { Project } from "@/components/projects";
 import { SiteFooter } from "@/components/site-footer";
@@ -13,7 +14,9 @@ export default function Home() {
         <Statement />
         <Project />
       </main>
+      <BackToTop />
       {/* <SiteFooter /> */}
+
     </div>
   );
 }
