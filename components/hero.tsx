@@ -26,8 +26,8 @@ export function Hero() {
     <section className="mx-auto max-w-250 px-6 pb-16 pt-12 md:pt-16">
       <div className="max-w-4xl">
         <h1 className="text-2xl leading-tight tracking-tight text-foreground md:text-[2rem]">
-          Zero-to-one software engineer, product founder, and experience
-          designer based in Nigeria.
+          A personal lab for exploring interaction, animation, typography, and
+          visual systems on the web.
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
           I bring sophisticated ideas to life with research, design, and
